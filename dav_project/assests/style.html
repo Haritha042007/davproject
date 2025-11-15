@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IT Contribution to India's Growth</title>
+  <style>
+    /* -------------------- */
+    /* 🌈 GLOBAL THEME */
+    /* -------------------- */
+    body {
+      background-color: #eef2f6;
+      font-family: "Segoe UI", sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #2e2e2e;
+    }
+
+    /* -------------------- */
+    /* 🏷 HEADER STYLING */
+    /* -------------------- */
+    header {
+      background: linear-gradient(to right, #003366, #0059b3);
+      color: #ffffff;
+      padding: 20px 40px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .datetime {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #dbe7ff;
+    }
+
+    /* -------------------- */
+    /* 📊 DASHBOARD GRID */
+    /* -------------------- */
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      background-color: #f9fafc;
+    }
+
+    /* -------------------- */
+    /* 📈 DASHBOARD CARDS - MULTICOLOR */
+    /* -------------------- */
+    .dash-graph {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+
+    .dash-graph:nth-child(1) {
+      border-top: 6px solid #0074D9; /* GDP */
+      background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+    }
+
+    .dash-graph:nth-child(2) {
+      border-top: 6px solid #2ECC71; /* Employment */
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+    }
+
+    .dash-graph:nth-child(3) {
+      border-top: 6px solid #FF5733; /* Startups */
+      background: linear-gradient(135deg, #ffebee, #ffcdd2);
+    }
+
+    .dash-graph:nth-child(4) {
+      border-top: 6px solid #F1C40F; /* Skill Development */
+      background: linear-gradient(135deg, #fffde7, #fff9c4);
+    }
+
+    .dash-graph:nth-child(5) {
+      border-top: 6px solid #9B59B6; /* Digital India */
+      background: linear-gradient(135deg, #f3e5f5, #e1bee7);
+    }
+
+    .dash-graph:nth-child(6) {
+      border-top: 6px solid #00BCD4; /* Women in IT */
+      background: linear-gradient(135deg, #e0f7fa, #b2ebf2);
+    }
+
+    /* -------------------- */
+    /* 📋 CARD HEADINGS */
+    /* -------------------- */
+    .dash-graph h3 {
+      margin-bottom: 10px;
+      font-size: 18px;
+      color: #003366;
+    }
+
+    .dash-graph p {
+      font-size: 16px;
+      color: #333;
+      margin: 5px 0;
+    }
+
+    /* -------------------- */
+    /* 🔘 BUTTON STYLE */
+    /* -------------------- */
+    button {
+      background-color: #0059b3;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+
+    button:hover {
+      background-color: #004080;
+    }
+
+    /* -------------------- */
+    /* 🧾 FOOTER */
+    /* -------------------- */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #003366;
+      color: white;
+      font-size: 14px;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>IT Contribution Towards India's Growth</h1>
+    <div class="datetime" id="datetime"></div>
+  </header>
+
+  <section class="dashboard">
+    <div class="dash-graph">
+      <h3>IT GDP Contribution</h3>
+      <p><strong>Current:</strong> <span id="gdp">7.4%</span></p>
+      <p><strong>Growth Rate:</strong> <span id="gdpGrowth">12%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+
+    <div class="dash-graph">
+      <h3>IT Employment</h3>
+      <p><strong>Jobs Created:</strong> <span id="jobs">5.4 Million</span></p>
+      <p><strong>Annual Growth:</strong> <span id="empGrowth">8%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+
+    <div class="dash-graph">
+      <h3>Startup Ecosystem</h3>
+      <p><strong>Active Startups:</strong> <span id="startups">93,000+</span></p>
+      <p><strong>IT Startups:</strong> <span id="itStartups">46%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+
+    <div class="dash-graph">
+      <h3>Skill Development</h3>
+      <p><strong>Trained Professionals:</strong> <span id="trained">1.2 Million</span></p>
+      <p><strong>Upskilling Growth:</strong> <span id="skillGrowth">15%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+
+    <div class="dash-graph">
+      <h3>Digital India Initiatives</h3>
+      <p><strong>Projects:</strong> <span id="projects">1200+</span></p>
+      <p><strong>Digital Reach:</strong> <span id="reach">85%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+
+    <div class="dash-graph">
+      <h3>Women in IT</h3>
+      <p><strong>Representation:</strong> <span id="women">36%</span></p>
+      <p><strong>Growth:</strong> <span id="womenGrowth">10%</span></p>
+      <button onclick="refreshData()">Update</button>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 | IT Analytics Dashboard | Designed by Haasini, Nidhi, Lahari💻
+  </footer>
+
+  <script>
+    // 🕓 Live Date & Time
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('datetime').textContent =
+        now.toLocaleDateString('en-US', options) + " | " + now.toLocaleTimeString();
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // 🔄 Simulate Randomized Data Updates
+    function refreshData() {
+      document.getElementById('gdp').textContent = (6 + Math.random() * 3).toFixed(1) + "%";
+      document.getElementById('gdpGrowth').textContent = (10 + Math.random() * 5).toFixed(1) + "%";
+      document.getElementById('jobs').textContent = (5 + Math.random()).toFixed(1) + " Million";
+      document.getElementById('empGrowth').textContent = (6 + Math.random() * 4).toFixed(1) + "%";
+      document.getElementById('startups').textContent = (90000 + Math.random() * 10000).toFixed(0) + "+";
+      document.getElementById('itStartups').textContent = (40 + Math.random() * 10).toFixed(1) + "%";
+      document.getElementById('trained').textContent = (1 + Math.random()).toFixed(2) + " Million";
+      document.getElementById('skillGrowth').textContent = (10 + Math.random() * 10).toFixed(1) + "%";
+      document.getElementById('projects').textContent = (1000 + Math.random() * 400).toFixed(0) + "+";
+      document.getElementById('reach').textContent = (80 + Math.random() * 10).toFixed(1) + "%";
+      document.getElementById('women').textContent = (30 + Math.random() * 10).toFixed(1) + "%";
+      document.getElementById('womenGrowth').textContent = (8 + Math.random() * 4).toFixed(1) + "%";
+    }
+  </script>
+
+</body>
+</html>

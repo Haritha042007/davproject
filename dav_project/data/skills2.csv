@@ -1,0 +1,2 @@
+skill = pd.read_csv("C:\Users\harik\OneDrive\Desktop\dav_project\data\skills2.csv")
+
